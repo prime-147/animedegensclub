@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Club • $ANIMECLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fiery-red: #FF2D00;
+            --vibrant-orange: #FF8C00;
+            --golden-yellow: #FFD700;
+            --dark-bg: #0F001A;
+            --text-glow: #FFEA00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-glow);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a0000, #2a0f00, #3a1a00);
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Hero with Video & Overlay */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero video,
+        .hero-bg-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255, 45, 0, 0.3), rgba(0,0,0,0.7));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            animation: glowPulse 4s infinite alternate;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6rem;
+            background: linear-gradient(90deg, var(--fiery-red), var(--vibrant-orange), var(--golden-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 140, 0, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 2rem;
+            color: #FFEA80;
+            text-shadow: 0 0 15px rgba(255, 234, 0, 0.6);
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 20px rgba(255, 140, 0, 0.5); }
+            100% { text-shadow: 0 0 60px rgba(255, 215, 0, 0.9); }
+        }
+
+        /* Narrative */
+        .narrative {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 20px;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #FFE680;
+        }
+
+        .narrative h2 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, var(--vibrant-orange), var(--golden-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .narrative p {
+            margin-bottom: 30px;
+        }
+
+        /* Links Grid - Now only 1 card */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 700px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .link-card {
+            background: rgba(255, 45, 0, 0.12);
+            border: 2px solid var(--vibrant-orange);
+            border-radius: 20px;
+            padding: 50px 40px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(255, 69, 0, 0.25);
+        }
+
+        .link-card:hover {
+            transform: translateY(-15px) scale(1.07);
+            box-shadow: 0 30px 70px rgba(255, 140, 0, 0.7);
+            border-color: var(--golden-yellow);
+        }
+
+        .link-card h3 {
+            color: var(--golden-yellow);
+            font-size: 2.6rem;
+            margin-bottom: 25px;
+        }
+
+        .link-card a {
+            color: #FFEA00;
+            font-size: 1.9rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 100px 20px;
+        }
+
+        .gallery img {
+            width: 360px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 4px solid var(--fiery-red);
+            box-shadow: 0 15px 40px rgba(255, 45, 0, 0.5);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.12) rotate(4deg);
+            box-shadow: 0 25px 60px rgba(255, 69, 0, 0.8);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 20px;
+            background: linear-gradient(to top, #000, transparent);
+            text-align: center;
+            font-size: 1.4rem;
+            color: #FFCC66;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 5rem; }
+            .hero p { font-size: 1.8rem; }
+            .narrative h2 { font-size: 3.2rem; }
+            .link-card { padding: 40px 30px; }
+            .gallery img { width: 300px; height: 230px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 3.8rem; }
+            .hero p { font-size: 1.5rem; }
+            .link-card h3 { font-size: 2.2rem; }
+            .link-card a { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <!-- Replace with your anime-themed fiery / energy video (looped, muted) -->
+        <video autoplay muted loop playsinline>
+            <source src="path/to/your/anime-fire-vortex-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content container">
+            <h1>ANIME CLUB</h1>
+            <p>$ANIMECLUB • Ignite the Revolution</p>
+        </div>
+    </section>
+
+    <section class="narrative container">
+        <h2>Join the Flame • $ANIMECLUB</h2>
+        <p>Born from the unstoppable fire of #anime — over 2,669.8 billion views on TikTok — Anime Club is the blazing heartbeat of a global obsession. This isn't just a meme coin. It's pure cultural wildfire meeting meme coin energy.</p>
+        
+        <p>Anime ignites souls. Epic stories, radiant characters, worlds that refuse to fade. Now that same passion explodes into crypto. Like the greatest meme coins before it, $ANIMECLUB thrives on real community heat, viral momentum, and unapologetic energy.</p>
+        
+        <p>We’re building more than a token — we’re forging a blazing legacy. Exclusive drops, fan-powered events, anime-art collabs, and a community that burns brighter every day. In a market ruled by hype and heart, $ANIMECLUB is the next supernova.</p>
+        
+        <p>The views don’t lie. The culture doesn’t sleep. The fire is already spreading. Be early. Be loud. Be bullish.</p>
+        
+        <p><strong>Anime Club is here. Let it burn.</strong></p>
+    </section>
+
+    <section class="links-grid container">
+        <div class="link-card">
+            <h3>X Community</h3>
+            <a href="https://twitter.com/i/communities/2021858442168648074" target="_blank">Ignite on X →</a>
+        </div>
+    </section>
+
+    <!-- Artistic Gallery Section -->
+    <section class="gallery">
+        <img src="https://images.stockcake.com/public/0/7/f/07f859d6-f7b4-4e63-8492-669e8f62ed99/ethereal-fire-vortex-stockcake.jpg" alt="Fiery Vortex Anime Art">
+        <img src="https://images.stockcake.com/public/6/0/0/600ac45b-6cb3-4b48-aca7-413456dde0f7/blazing-anime-power-stockcake.jpg" alt="Blazing Anime Power">
+        <img src="https://images.stockcake.com/public/d/f/f/dffeb42f-847f-4356-b9f2-ee734781405d_large/fiery-dragon-vortex-stockcake.jpg" alt="Dragon Fire Spiral">
+        <img src="https://images.stockcake.com/public/0/0/5/00544632-6319-477c-b163-cf63004f1d30_large/elemental-fire-clash-stockcake.jpg" alt="Elemental Fire Clash">
+    </section>
+
+    <footer>
+        <p>© 2026 Anime Club • $ANIMECLUB • Burn Bright</p>
+    </footer>
+
+</body>
+</html>
